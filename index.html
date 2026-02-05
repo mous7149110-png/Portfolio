@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MBACKE Serigne Moussa - Administrateur en Réseaux, Télécommunications & Cybersécurité  </title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-blue: #0cc0df;
+      --secondary-blue: #64b5f6;
+      --dark-blue: #0a0f24;
+      --light-blue: #90caf9;
+      --accent-blue: #1e7ea3;
+      --bg-gradient-start: #0a0f24;
+      --bg-gradient-end: #1a1f3a;
+      --card-bg-start: #141f3d;
+      --card-bg-end: #1a2847;
+      --text-light: #b0bec5;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+      color: white;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Navigation Améliorée */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(10, 15, 36, 0.98);
+      backdrop-filter: blur(15px);
+      padding: 20px 50px;
+      z-index: 1000;
+      box-shadow: 0 4px 30px rgba(12, 192, 223, 0.15);
+      border-bottom: 1px solid rgba(12, 192, 223, 0.2);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 45px;
+      align-items: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      position: relative;
+      padding: 8px 0;
+      letter-spacing: 0.5px;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    nav a:hover {
+      color: var(--primary-blue);
+    }
+
+    /* Hero Section Améliorée */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 140px 40px 80px;
+      gap: 80px;
+      flex-wrap: wrap;
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 30% 50%, rgba(12, 192, 223, 0.05) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-left {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-left img {
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 8px solid var(--primary-blue);
+      box-shadow: 
+        0 0 60px rgba(12, 192, 223, 0.4),
+        0 20px 60px rgba(0, 0, 0, 0.3);
+      transition: all 0.4s ease;
+      animation: float 4s ease-in-out infinite;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-25px) rotate(2deg); }
+    }
+
+    .hero-left img:hover {
+      transform: scale(1.08) rotate(5deg);
+      box-shadow: 
+        0 0 80px rgba(12, 192, 223, 0.6),
+        0 25px 70px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ========== ANIMATIONS AUTOUR DE LA PHOTO (NOUVELLES) ========== */
+
+    /* Cercles pulsants animés */
+    .hero-left::before {
+      content: '';
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 2px solid var(--primary-blue);
+      opacity: 0.3;
+      animation: pulse-ring 3s ease-out infinite;
+      z-index: 0;
+    }
+
+    @keyframes pulse-ring {
+      0% {
+        transform: translate(-50%, -50%) scale(0.9);
+        opacity: 0.5;
+      }
+      50% {
+        opacity: 0.3;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* Effet radar scan */
+    .hero-left::after {
+      content: '';
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(12, 192, 223, 0.1) 45deg,
+        rgba(12, 192, 223, 0.3) 90deg,
+        transparent 135deg,
+        transparent 360deg
+      );
+      animation: radar-scan 4s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes radar-scan {
+      0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+      100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+    }
+
+    /* Conteneur d'orbite pour les particules */
+    .orbit-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 450px;
+      height: 450px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Particules orbitales */
+    .particle {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+      box-shadow: 
+        0 0 20px var(--primary-blue),
+        0 0 40px var(--primary-blue);
+      animation: orbit 20s linear infinite, glow-pulse 2s ease-in-out infinite;
+    }
+
+    .particle-1 {
+      top: 50%;
+      left: 0;
+      animation-delay: 0s;
+    }
+
+    .particle-2 {
+      top: 0;
+      left: 50%;
+      animation-delay: 3.33s;
+      width: 10px;
+      height: 10px;
+    }
+
+    .particle-3 {
+      top: 50%;
+      right: 0;
+      animation-delay: 6.66s;
+      width: 14px;
+      height: 14px;
+    }
+
+    .particle-4 {
+      bottom: 0;
+      left: 50%;
+      animation-delay: 10s;
+      width: 8px;
+      height: 8px;
+    }
+
+    .particle-5 {
+      top: 15%;
+      left: 15%;
+      animation-delay: 13.33s;
+      width: 11px;
+      height: 11px;
+    }
+
+    .particle-6 {
+      bottom: 15%;
+      right: 15%;
+      animation-delay: 16.66s;
+      width: 9px;
+      height: 9px;
+    }
+
+    @keyframes orbit {
+      0% {
+        transform: rotate(0deg) translateX(225px) rotate(0deg);
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.5;
+      }
+      100% {
+        transform: rotate(360deg) translateX(225px) rotate(-360deg);
+        opacity: 1;
+      }
+    }
+
+    @keyframes glow-pulse {
+      0%, 100% {
+        box-shadow: 
+          0 0 20px var(--primary-blue),
+          0 0 40px var(--primary-blue);
+      }
+      50% {
+        box-shadow: 
+          0 0 30px var(--primary-blue),
+          0 0 60px var(--primary-blue),
+          0 0 80px rgba(12, 192, 223, 0.5);
+      }
+    }
+
+    /* Icônes de compétences flottantes */
+    .skill-icons {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 500px;
+      height: 500px;
+      pointer-events: all;
+      z-index: 0;
+    }
+
+    .skill-icon {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, rgba(12, 192, 223, 0.15), rgba(100, 181, 246, 0.1));
+      border: 2px solid var(--primary-blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: var(--primary-blue);
+      backdrop-filter: blur(10px);
+      box-shadow: 
+        0 0 20px rgba(12, 192, 223, 0.3),
+        inset 0 0 20px rgba(12, 192, 223, 0.1);
+      animation: float-icon 4s ease-in-out infinite;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .skill-icon:hover {
+      transform: scale(1.2);
+      background: linear-gradient(135deg, rgba(12, 192, 223, 0.3), rgba(100, 181, 246, 0.2));
+      box-shadow: 
+        0 0 40px rgba(12, 192, 223, 0.6),
+        inset 0 0 30px rgba(12, 192, 223, 0.2);
+    }
+
+    .skill-icon-1 {
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      animation-delay: 0s;
+    }
+
+    .skill-icon-2 {
+      top: 50%;
+      right: 5%;
+      transform: translateY(-50%);
+      animation-delay: 1s;
+    }
+
+    .skill-icon-3 {
+      bottom: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      animation-delay: 2s;
+    }
+
+    .skill-icon-4 {
+      top: 50%;
+      left: 5%;
+      transform: translateY(-50%);
+      animation-delay: 3s;
+    }
+
+    @keyframes float-icon {
+      0%, 100% {
+        transform: translate(0, 0);
+      }
+      25% {
+        transform: translate(10px, -10px);
+      }
+      50% {
+        transform: translate(-10px, 10px);
+      }
+      75% {
+        transform: translate(10px, 10px);
+      }
+    }
+
+    /* ========== FIN DES NOUVELLES ANIMATIONS ========== */
+
+    .hero-right {
+      max-width: 650px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-right .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(12, 192, 223, 0.2), rgba(100, 181, 246, 0.2));
+      border: 2px solid var(--primary-blue);
+      padding: 10px 25px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary-blue);
+      margin-bottom: 20px;
+      animation: slideIn 1s ease;
+      letter-spacing: 1px;
+    }
+
+    .hero-right h1 {
+      font-size: 58px;
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 15px;
+      animation: slideIn 1s ease 0.2s backwards;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .hero-right h2 {
+      font-size: 24px;
+      color: var(--secondary-blue);
+      margin-bottom: 25px;
+      font-weight: 500;
+      animation: slideIn 1s ease 0.4s backwards;
+      line-height: 1.4;
+    }
+
+    .hero-right .tagline {
+      font-size: 17px;
+      color: var(--text-light);
+      margin-bottom: 35px;
+      line-height: 1.8;
+      animation: slideIn 1s ease 0.6s backwards;
+    }
+
+    @keyframes slideIn {
+      from { 
+        opacity: 0; 
+        transform: translateX(-60px); 
+      }
+      to { 
+        opacity: 1; 
+        transform: translateX(0); 
+      }
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 35px;
+      animation: slideIn 1s ease 0.8s backwards;
+    }
+
+    .btn {
+      padding: 16px 35px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      border: 2px solid transparent;
+      position: relative;
+      overflow: hidden;
+      letter-spacing: 0.5px;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      transform: translate(-50%, -50%);
+      transition: width 0.5s, height 0.5s;
+    }
+
+    .btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, #0891b2 100%);
+      color: #000;
+      box-shadow: 0 5px 25px rgba(12, 192, 223, 0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid var(--primary-blue);
+      color: var(--primary-blue);
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 35px rgba(12, 192, 223, 0.4);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(12, 192, 223, 0.1);
+    }
+
+    .btn i,
+    .btn span {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Section Title Améliorée */
+    .section-title {
+      text-align: center;
+      font-size: 48px;
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 70px;
+      position: relative;
+      padding-bottom: 20px;
+      font-weight: 800;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 5px;
+      background: linear-gradient(90deg, transparent, var(--primary-blue), transparent);
+      border-radius: 10px;
+    }
+
+    /* Parcours Section Améliorée */
+    .parcours-section {
+      padding: 100px 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .parcours-container {
+      display: flex;
+      flex-direction: column;
+      gap: 35px;
+    }
+
+    .parcours-item {
+      background: linear-gradient(135deg, var(--card-bg-start) 0%, var(--card-bg-end) 100%);
+      border-radius: 20px;
+      border: 2px solid var(--accent-blue);
+      overflow: hidden;
+      transition: all 0.4s ease;
+      box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .parcours-item:hover {
+      border-color: var(--primary-blue);
+      box-shadow: 0 15px 50px rgba(12, 192, 223, 0.25);
+      transform: translateY(-5px);
+    }
+
+    .parcours-header {
+      padding: 30px 35px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(12, 192, 223, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .parcours-header:hover {
+      background: rgba(12, 192, 223, 0.12);
+    }
+
+    .parcours-header h3 {
+      font-size: 28px;
+      color: var(--primary-blue);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-weight: 700;
+    }
+
+    .parcours-header .icon {
+      font-size: 36px;
+      filter: drop-shadow(0 0 10px rgba(12, 192, 223, 0.5));
+    }
+
+    .toggle-icon {
+      font-size: 26px;
+      color: var(--primary-blue);
+      transition: transform 0.4s ease;
+    }
+
+    .toggle-icon.active {
+      transform: rotate(180deg);
+    }
+
+    .parcours-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+    }
+
+    .parcours-content.active {
+      max-height: 3000px;
+    }
+
+    .parcours-details {
+      padding: 35px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    @media (max-width: 1200px) {
+      .parcours-details {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .parcours-details {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Compétences BUT - Style Amélioré */
+    .competence-card {
+      background: linear-gradient(135deg, rgba(12, 192, 223, 0.08), rgba(100, 181, 246, 0.05));
+      padding: 25px;
+      border-radius: 15px;
+      border-left: 5px solid var(--primary-blue);
+      transition: all 0.3s ease;
+      box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .competence-card:hover {
+      transform: translateX(8px);
+      box-shadow: 0 8px 25px rgba(12, 192, 223, 0.2);
+      background: linear-gradient(135deg, rgba(12, 192, 223, 0.12), rgba(100, 181, 246, 0.08));
+    }
+
+    .competence-card h4 {
+      color: var(--secondary-blue);
+      margin-bottom: 18px;
+      font-size: 19px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .competence-card ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .competence-card li {
+      padding: 10px 0;
+      color: var(--text-light);
+      position: relative;
+      padding-left: 30px;
+      line-height: 1.6;
+      transition: all 0.3s ease;
+    }
+
+    .competence-card li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--primary-blue);
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .competence-card li:hover {
+      color: white;
+      padding-left: 35px;
+    }
+
+    /* SAE Card - Style intégré dans la grille */
+    .competence-card.sae-card {
+      border-left: 5px solid #f59e0b;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), rgba(251, 191, 36, 0.05));
+    }
+
+    .competence-card.sae-card:hover {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(251, 191, 36, 0.08));
+      transform: translateX(8px);
+    }
+
+    .competence-card.sae-card h4 {
+      color: #fbbf24;
+      font-size: 19px;
+      margin-bottom: 18px;
+    }
+
+    .competence-card.sae-card li {
+      font-size: 14px;
+      padding: 10px 0;
+      line-height: 1.5;
+    }
+
+    .competence-card.sae-card li strong {
+      color: #fbbf24;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .competence-card.sae-card li::before {
+      color: #f59e0b;
+    }
+
+    /* Documents Section Améliorée */
+    .documents-section {
+      padding: 100px 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #0d1428 0%, var(--card-bg-start) 100%);
+    }
+
+    .documents-container {
+      display: flex;
+      flex-direction: column;
+      gap: 60px;
+    }
+
+    .document-category h3 {
+      font-size: 32px;
+      color: var(--primary-blue);
+      margin-bottom: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .document-category h3 i {
+      font-size: 36px;
+      filter: drop-shadow(0 0 10px rgba(12, 192, 223, 0.5));
+    }
+
+    .documents-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 30px;
+      justify-items: center;
+    }
+
+    .document-card {
+      background: linear-gradient(135deg, var(--card-bg-start) 0%, var(--card-bg-end) 100%);
+      padding: 30px;
+      border-radius: 18px;
+      border: 2px solid var(--accent-blue);
+      transition: all 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .document-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .document-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .document-card:hover {
+      border-color: var(--primary-blue);
+      transform: translateY(-8px);
+      box-shadow: 0 15px 45px rgba(12, 192, 223, 0.25);
+    }
+
+    .document-icon {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, rgba(12, 192, 223, 0.15), rgba(100, 181, 246, 0.1));
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .document-card:hover .document-icon {
+      background: linear-gradient(135deg, rgba(12, 192, 223, 0.25), rgba(100, 181, 246, 0.2));
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .document-icon i {
+      font-size: 34px;
+      color: var(--primary-blue);
+    }
+
+    .document-card h4 {
+      color: var(--secondary-blue);
+      font-size: 21px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .document-card p {
+      color: var(--text-light);
+      line-height: 1.7;
+      flex-grow: 1;
+      font-size: 15px;
+    }
+
+    .document-date {
+      color: var(--light-blue);
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-block;
+      padding: 8px 16px;
+      background: rgba(12, 192, 223, 0.12);
+      border-radius: 8px;
+      margin-top: 12px;
+      border: 1px solid rgba(12, 192, 223, 0.3);
+    }
+
+    .document-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--primary-blue);
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 18px;
+      transition: all 0.3s ease;
+      font-size: 15px;
+    }
+
+    .document-link:hover {
+      color: var(--secondary-blue);
+      gap: 15px;
+    }
+
+    /* Experience Section Améliorée */
+    .experience-section {
+      padding: 100px 40px;
+      background: linear-gradient(135deg, #0d1428 0%, var(--card-bg-start) 100%);
+    }
+
+    .timeline {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      padding-left: 60px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 25px;
+      top: 0;
+      height: 100%;
+      width: 4px;
+      background: linear-gradient(180deg, var(--primary-blue), var(--accent-blue));
+      border-radius: 2px;
+      box-shadow: 0 0 20px rgba(12, 192, 223, 0.3);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 60px;
+      padding-left: 50px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -43px;
+      top: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+      border: 5px solid var(--dark-blue);
+      box-shadow: 
+        0 0 25px rgba(12, 192, 223, 0.6),
+        0 0 50px rgba(12, 192, 223, 0.3);
+      z-index: 1;
+    }
+
+    .timeline-content {
+      background: linear-gradient(135deg, var(--card-bg-start) 0%, var(--card-bg-end) 100%);
+      padding: 35px;
+      border-radius: 18px;
+      border: 2px solid var(--accent-blue);
+      transition: all 0.4s ease;
+      box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .timeline-content::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .timeline-content:hover::before {
+      transform: scaleX(1);
+    }
+
+    .timeline-content:hover {
+      border-color: var(--primary-blue);
+      transform: translateX(15px);
+      box-shadow: 0 15px 50px rgba(12, 192, 223, 0.25);
+    }
+
+    .timeline-content h3 {
+      color: var(--primary-blue);
+      font-size: 26px;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .timeline-content .date {
+      color: var(--secondary-blue);
+      font-size: 16px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      display: inline-block;
+      padding: 5px 15px;
+      background: rgba(12, 192, 223, 0.1);
+      border-radius: 6px;
+    }
+
+    .timeline-content .company {
+      color: var(--light-blue);
+      font-size: 19px;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .timeline-content ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .timeline-content li {
+      color: var(--text-light);
+      margin-bottom: 12px;
+      padding-left: 30px;
+      position: relative;
+      line-height: 1.7;
+      transition: all 0.3s ease;
+    }
+
+    .timeline-content li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--primary-blue);
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .timeline-content li:hover {
+      color: white;
+      padding-left: 35px;
+    }
+
+    /* Contact Section Améliorée */
+    .contact-section {
+      padding: 100px 40px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 35px;
+      margin-bottom: 50px;
+      max-width: 900px;
+      margin: 0 auto;
+      justify-items: center;
+    }
+
+    .contact-card {
+      background: linear-gradient(135deg, var(--card-bg-start) 0%, var(--card-bg-end) 100%);
+      padding: 40px;
+      border-radius: 18px;
+      border: 2px solid var(--accent-blue);
+      text-align: center;
+      transition: all 0.4s ease;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .contact-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .contact-card:hover {
+      border-color: var(--primary-blue);
+      transform: translateY(-8px);
+      box-shadow: 0 15px 50px rgba(12, 192, 223, 0.25);
+    }
+
+    .contact-card i {
+      font-size: 48px;
+      color: var(--primary-blue);
+      margin-bottom: 20px;
+      filter: drop-shadow(0 0 15px rgba(12, 192, 223, 0.5));
+      transition: all 0.3s ease;
+    }
+
+    .contact-card:hover i {
+      transform: scale(1.15) rotate(5deg);
+    }
+
+    .contact-card h3 {
+      color: var(--secondary-blue);
+      margin-bottom: 15px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .contact-card p {
+      color: var(--text-light);
+      font-size: 16px;
+    }
+
+    .contact-card a {
+      color: var(--primary-blue);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+
+    .contact-card a:hover {
+      color: var(--secondary-blue);
+      text-decoration: underline;
+    }
+
+    /* Footer Amélioré */
+    footer {
+      background: var(--dark-blue);
+      padding: 40px 30px;
+      text-align: center;
+      border-top: 3px solid var(--accent-blue);
+      box-shadow: 0 -5px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    footer p {
+      color: var(--text-light);
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+
+    footer p:first-child {
+      font-weight: 600;
+      color: var(--primary-blue);
+    }
+
+    /* Animations supplémentaires */
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    /* Responsive Design Amélioré */
+    @media (max-width: 768px) {
+      nav {
+        padding: 15px 25px;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 120px 25px 60px;
+        gap: 50px;
+      }
+
+      .hero-left img {
+        width: 250px;
+        height: 250px;
+      }
+
+      /* Ajuster les animations pour mobile */
+      .orbit-container {
+        width: 350px;
+        height: 350px;
+      }
+
+      .skill-icons {
+        width: 350px;
+        height: 350px;
+      }
+
+      .skill-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+      }
+
+      .hero-left::before {
+        width: 300px;
+        height: 300px;
+      }
+
+      .hero-left::after {
+        width: 320px;
+        height: 320px;
+      }
+
+      .hero-right h1 {
+        font-size: 42px;
+      }
+
+      .hero-right h2 {
+        font-size: 20px;
+      }
+
+      .section-title {
+        font-size: 36px;
+      }
+
+      .parcours-details {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline {
+        padding-left: 40px;
+      }
+
+      .timeline::before {
+        left: 15px;
+      }
+
+      .timeline-item::before {
+        left: -33px;
+      }
+
+      .timeline-item {
+        padding-left: 35px;
+      }
+
+      .parcours-header h3 {
+        font-size: 22px;
+      }
+
+      .documents-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-right h1 {
+        font-size: 36px;
+      }
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <ul>
+      <li><a href="#accueil">Accueil</a></li>
+      <li><a href="#parcours">Parcours</a></li>
+      <li><a href="#experiences">Expériences</a></li>
+      <li><a href="#realisations">Réalisations</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="accueil" class="hero">
+    <div class="hero-left">
+      <img src="Photo d'identité 2.jpg" alt="Serigne Moussa MBACKE" />
+      
+      <!-- Particules orbitales -->
+      <div class="orbit-container">
+        <div class="particle particle-1"></div>
+        <div class="particle particle-2"></div>
+        <div class="particle particle-3"></div>
+        <div class="particle particle-4"></div>
+        <div class="particle particle-5"></div>
+        <div class="particle particle-6"></div>
+      </div>
+
+      <!-- Icônes de compétences flottantes -->
+      <div class="skill-icons">
+        <div class="skill-icon skill-icon-1" title="Cybersécurité">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <div class="skill-icon skill-icon-2" title="Réseaux">
+          <i class="fas fa-network-wired"></i>
+        </div>
+        <div class="skill-icon skill-icon-3" title="Serveurs">
+          <i class="fas fa-server"></i>
+        </div>
+        <div class="skill-icon skill-icon-4" title="Code">
+          <i class="fas fa-code"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      
+      <h1>Serigne Moussa MBACKE</h1>
+      <h2>Administrateur en Réseaux, Télécommunications & Cybersécurité</h2>
+      <p class="tagline">
+       🎓Étudiant en 3ème année de BUT Réseaux & Télécommunications, parcours Cybersécurité à l'Université Sorbonne Paris Nord. 
+        Passionné par la sécurisation des infrastructures réseau et l'administration de systèmes, je développe une expertise complète 
+        en architecture réseau sécurisée, supervision et pentesting.
+      </p>
+      <div class="hero-buttons">
+        <a href="CV_MBACKE_Serigne Moussa.pdf" download class="btn btn-primary">
+          <i class="fas fa-download"></i> 
+          <span>Télécharger mon CV</span>
+        </a>
+        <a href="#contact" class="btn btn-secondary">
+          <i class="fas fa-envelope"></i> 
+          <span>Me Contacter</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parcours Académique -->
+  <section id="parcours" class="parcours-section">
+    <h2 class="section-title">Parcours Académique & Compétences</h2>
+
+    <div class="parcours-container">
+      
+      <!-- BUT 3 -->
+      <div class="parcours-item">
+        <div class="parcours-header" onclick="toggleSection('but3')">
+          <h3>
+            <span class="icon">🛡️</span>
+            BUT 3 - Cybersécurité Avancée (2025-2026)
+          </h3>
+          <i class="fas fa-chevron-down toggle-icon" id="but3-icon"></i>
+        </div>
+        <div class="parcours-content" id="but3-content">
+          <div class="parcours-details">
+            
+            <div class="competence-card">
+              <h4>🔧 Administrer les réseaux et l'internet</h4>
+              <ul>
+                <li>Supervision avancée d'un système d'information</li>
+                <li>Administration sécurisée des infrastructures</li>
+                <li>Gestion des identités et des accès</li>
+                <li>Automatisation des tâches d'administration</li>
+              </ul>
+            </div>
+
+            <div class="competence-card">
+              <h4>🌐 Connecter les entreprises et les usagers</h4>
+              <ul>
+                <li>WiFi avancé et architectures sans-fil</li>
+                <li>Ingénierie des systèmes télécoms</li>
+                <li>Réseaux d'opérateurs et interconnexions</li>
+                <li>Solutions de connectivité sécurisées</li>
+              </ul>
+            </div>
+
+            <div class="competence-card">
+              <h4>💻 Créer des outils et applications informatiques pour les R&T</h4>
+              <ul>
+                <li>Conception de solutions techniques innovantes</li>
+                <li>Développement d'applications sécurisées</li>
+                <li>Scripts d'automatisation et DevSecOps</li>
+                <li>Prototypage de systèmes complexes</li>
+              </ul>
+            </div>
+
+            <div class="competence-card">
+              <h4>🛡️ Administrer un système d'information sécurisé</h4>
+              <ul>
+                <li>Architectures sécurisées multi-niveaux</li>
+                <li>Supervision de la sécurité (SIEM)</li>
+                <li>Audits de sécurité informatique</li>
+                <li>Normes, standards et analyse de risques</li>
+                <li>Politique de sécurité et conformité</li>
+              </ul>
+            </div>
+
+            <div class="competence-card">
+              <h4>📊 Surveiller un système d'information sécurisé</h4>
+              <ul>
+                <li>Supervision des réseaux en temps réel</li>
+                <li>Détection et réponse aux incidents</li>
+                <li>Analyse de logs et corrélation d'événements</li>
+                <li>Métriques de performance et SLA</li>
+              </ul>
+            </div>
+
+            <div class="competence-card sae-card">
+              <h4>📁 Projets SAE en BUT 3</h4>
+              <ul>
+                <li><strong>Gestion de projet informatique</strong> Pilotage complet avec méthodologie agile</li>
+                <li><strong>Cycle de vie projet</strong> De la conception à la production</li>
+                <li><strong>Communication anglais</strong> Rédaction technique et présentations</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- BUT 2 -->
+      <div class="parcours-item">
+        <div class="parcours-header" onclick="toggleSection('but2')">
+          <h3>
+            <span class="icon">🔐</span>
+            BUT 2 - Spécialisation Cybersécurité (2024-2025)
+          </h3>
+          <i class="fas fa-chevron-down toggle-icon" id="but2-icon"></i>
+        </div>
+        <div class="parcours-content" id="but2-content">
+          <div class="parcours-details">
+            
+            <div class="competence-card">
+              <h4>🔧 Administrer les réseaux et l'internet</h4>
+              <ul>
+                <li>Automatisation des tâches d'administration</li>
+                <li>Gestion de bases de données relationnelles</li>
+                <li>Service d'annuaire (LDAP)</li>
+                <li>Administration système Linux/Windows</li>
+              </ul>
+            </div>
+
+            <div class="competence-card">
+              <h4>🌐 Connecter les entreprises et les usagers</h4>
+              <ul>
+                <li>Réseaux de campus multi-sites</li>
+                <li>Réseaux d'opérateurs et backbone</li>
+                <li>Services réseaux avancés (DNS, DHCP, routing)</li>
+                <li>Transmissions avancées et fibre optique</li>
+                <li>Réseaux cellulaires 4G/5G</li>
+              </ul>
+            </div>
+
+            <div class="competence-card">
+              <h4>💻 Créer des outils et applications informatiques pour les R&T</h4>
+              <ul>
+                <li>Développement d'applications communicantes</li>
+                <li>Programmation événementielle</li>
+                <li>Conception d'architectures client-serveur</li>
+                <li>Intégration de protocoles réseau</li>
+              </ul>
+            </div>
+
+            <div class="competence-card">
+              <h4>🛡️ Administrer un système d'information sécurisé</h4>
+              <ul>
+                <li>Infrastructure de sécurité (Firewall, IDS/IPS)</li>
+                <li>Sécurité des réseaux LAN/WAN</li>
+                <li>Cryptographie appliquée</li>
+                <li>Sécurisation de services réseaux</li>
+                <li>Méthodologie du pentesting</li>
+              </ul>
+            </div>
+
+            <div class="competence-card">
+              <h4>📊 Surveiller un système d'information sécurisé</h4>
+              <ul>
+                <li>Monitoring d'infrastructures réseau</li>
+                <li>Analyse de trafic et détection d'anomalies</li>
+                <li>Supervision de la sécurité</li>
+                <li>Gestion des incidents de sécurité</li>
+              </ul>
+            </div>
+
+            <div class="competence-card sae-card">
+              <h4>📁 Projets SAE en BUT 2</h4>
+              <ul>
+                <li><strong>Réseau multi-sites (16/20)</strong> Architecture complète avec VLAN, VPN et sécurité</li>
+                <li><strong>Sécurisation SI (14/20)</strong> Audit complet, firewall et hardening système</li>
+                <li><strong>Pentesting (15/20)</strong> Tests d'intrusion et rapport conforme OWASP</li>
+                <li><strong>Apps communicantes (13/20)</strong> Applications client-serveur TCP/UDP</li>
+                <li><strong>Transmission (12/20)</strong> Déploiement sur fibre optique</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- BUT 1 -->
+      <div class="parcours-item">
+        <div class="parcours-header" onclick="toggleSection('but1')">
+          <h3>
+            <span class="icon">📌</span>
+            BUT 1 - Fondamentaux Réseaux & Télécoms (2023-2024)
+          </h3>
+          <i class="fas fa-chevron-down toggle-icon" id="but1-icon"></i>
+        </div>
+        <div class="parcours-content" id="but1-content">
+          <div class="parcours-details">
+            
+            <div class="competence-card">
+              <h4>🔧 Administrer les réseaux et l'internet</h4>
+              <ul>
+                <li>Administration Linux (Ubuntu, Debian)</li>
+                <li>Administration Windows Server</li>
+                <li>Virtualisation (VMware, VirtualBox)</li>
+                <li>Gestion des utilisateurs et permissions</li>
+                <li>Sauvegarde et restauration de systèmes</li>
+              </ul>
+            </div>
+
+            <div class="competence-card">
+              <h4>🌐 Connecter les entreprises et les usagers</h4>
+              <ul>
+                <li>Modèle TCP/IP et OSI</li>
+                <li>Configuration de routeurs Cisco</li>
+                <li>Protocoles DNS et DHCP</li>
+                <li>Câblage réseau et topologies</li>
+                <li>Gestion d'infrastructures LAN</li>
+              </ul>
+            </div>
+
+            <div class="competence-card">
+              <h4>💻 Créer des outils et applications informatiques pour les R&T</h4>
+              <ul>
+                <li>Programmation Python pour le réseau</li>
+                <li>Développement web (HTML, CSS, JavaScript)</li>
+                <li>Bases de données SQL</li>
+                <li>Scripts d'automatisation Bash</li>
+                <li>Applications client-serveur simples</li>
+              </ul>
+            </div>
+
+            <div class="competence-card">
+              <h4>🛡️ Administrer un système d'information sécurisé</h4>
+              <ul>
+                <li>Principes de sécurité informatique</li>
+                <li>Configuration de pare-feu de base</li>
+                <li>Politique de mots de passe</li>
+                <li>Sécurisation des services réseau</li>
+                <li>Sensibilisation aux cybermenaces</li>
+              </ul>
+            </div>
+
+            <div class="competence-card">
+              <h4>📊 Surveiller un système d'information sécurisé</h4>
+              <ul>
+                <li>Monitoring basique de serveurs</li>
+                <li>Analyse de logs système</li>
+                <li>Outils de diagnostic réseau (ping, traceroute)</li>
+                <li>Surveillance de la disponibilité</li>
+                <li>Détection d'incidents simples</li>
+              </ul>
+            </div>
+
+            <div class="competence-card sae-card">
+              <h4>📁 Projets SAE en BUT 1</h4>
+              <ul>
+                <li><strong>Messagerie avec LDAP</strong> Serveur mail Postfix/Dovecot + annuaire LDAP et anti-spam</li>
+                <li><strong>Virtualisation VMware</strong> Datacenter virtuel et migration de serveurs</li>
+                <li><strong>Quiz interactif Python</strong> App client-serveur avec MySQL et interface graphique</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Réalisations & Documents -->
+  <section id="realisations" class="documents-section">
+    <h2 class="section-title">Réalisations & Documents</h2>
+
+    <div class="documents-container">
+      
+      <div class="document-category">
+        <h3><i class="fas fa-file-alt"></i> Rapports de Stage</h3>
+        <div class="documents-grid">
+          <div class="document-card">
+            <div class="document-icon">
+              <i class="fas fa-file-pdf"></i>
+            </div>
+            <h4>Rapport de Stage - GMG Formation</h4>
+            <p>Conception d'une infrastructure réseau moderne et sécurisée avec Windows Server 2025 & Ubuntu Server 22.04. Intégration d'outils avancés : MDT, Zabbix et Asterisk.</p>
+            <span class="document-date">Avril - Juillet 2025</span>
+            <a href="#" class="document-link">
+              <i class="fas fa-download"></i> Télécharger le rapport
+            </a>
+          </div>
+
+          <div class="document-card">
+            <div class="document-icon">
+              <i class="fas fa-file-pdf"></i>
+            </div>
+            <h4>Rapport de Stage - Factoria Télécom</h4>
+            <p>Configuration d'infrastructures réseau, déploiement de la téléphonie IP 3CX, supervision avec Zabbix et gestion de tickets clients.</p>
+            <span class="document-date">Mars - Mai 2024</span>
+            <a href="#" class="Rapport-de-stage.pdf">
+              <i class="fas fa-download"></i> Télécharger le rapport
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="document-category">
+        <h3><i class="fas fa-book"></i> Comptes Rendus de TP</h3>
+        <div class="documents-grid">
+          <div class="document-card">
+            <div class="document-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h4>TP Pentesting</h4>
+            <p>Méthodologie complète d'audit de sécurité et tests d'intrusion : reconnaissance, scan de vulnérabilités, exploitation et rapport conforme OWASP.</p>
+            <span class="document-date">BUT 2 - Cybersécurité</span>
+            <a href="#" class="document-link">
+              <i class="fas fa-download"></i> Télécharger
+            </a>
+          </div>
+
+          <div class="document-card">
+            <div class="document-icon">
+              <i class="fas fa-network-wired"></i>
+            </div>
+            <h4>TP Réseaux Multi-sites</h4>
+            <p>Conception et déploiement d'une architecture réseau sécurisée pour entreprise multi-sites avec VPN, VLAN et routage avancé.</p>
+            <span class="document-date">BUT 2 - SAE 303</span>
+            <a href="#" class="document-link">
+              <i class="fas fa-download"></i> Télécharger
+            </a>
+          </div>
+
+          <div class="document-card">
+            <div class="document-icon">
+              <i class="fas fa-lock"></i>
+            </div>
+            <h4>TP Cryptographie</h4>
+            <p>Étude des algorithmes de chiffrement (AES, RSA) et mise en œuvre de protocoles de sécurité (SSL/TLS, SSH).</p>
+            <span class="document-date">BUT 2 - Sécurité</span>
+            <a href="#" class="document-link">
+              <i class="fas fa-download"></i> Télécharger
+            </a>
+          </div>
+
+          <div class="document-card">
+            <div class="document-icon">
+              <i class="fas fa-server"></i>
+            </div>
+            <h4>TP Virtualisation VMware</h4>
+            <p>Installation et configuration complète d'un environnement de serveurs virtualisés avec VMware Workstation Pro.</p>
+            <span class="document-date">BUT 1 - Infrastructure</span>
+            <a href="#" class="document-link">
+              <i class="fas fa-download"></i> Télécharger
+            </a>
+          </div>
+
+          <div class="document-card">
+            <div class="document-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <h4>TP Service de Messagerie</h4>
+            <p>Déploiement d'un serveur de messagerie professionnel avec intégration LDAP et politiques anti-spam.</p>
+            <span class="document-date">BUT 1 - Services</span>
+            <a href="#" class="document-link">
+              <i class="fas fa-download"></i> Télécharger
+            </a>
+          </div>
+
+          <div class="document-card">
+            <div class="document-icon">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <h4>TP Supervision Zabbix</h4>
+            <p>Mise en place d'une solution de monitoring et supervision complète d'infrastructure réseau avec alertes automatisées.</p>
+            <span class="document-date">BUT 3 - Supervision</span>
+            <a href="#" class="document-link">
+              <i class="fas fa-download"></i> Télécharger
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="document-category">
+        <h3><i class="fas fa-project-diagram"></i> Dossiers de Projets (SAE)</h3>
+        <div class="documents-grid">
+          <div class="document-card">
+            <div class="document-icon">
+              <i class="fas fa-file-code"></i>
+            </div>
+            <h4>SAE - Sécurisation SI</h4>
+            <p>Audit complet et hardening d'un système d'information : analyse de risques, mise en conformité et durcissement sécurité.</p>
+            <span class="document-date">Note: 14/20</span>
+            <a href="#" class="document-link">
+              <i class="fas fa-download"></i> Télécharger
+            </a>
+          </div>
+
+          <div class="document-card">
+            <div class="document-icon">
+              <i class="fas fa-bug"></i>
+            </div>
+            <h4>SAE - Découverte Pentesting</h4>
+            <p>Tests d'intrusion professionnels et rapport d'audit de sécurité conforme aux standards du secteur.</p>
+            <span class="document-date">Note: 15/20</span>
+            <a href="#" class="document-link">
+              <i class="fas fa-download"></i> Télécharger
+            </a>
+          </div>
+
+          <div class="document-card">
+            <div class="document-icon">
+              <i class="fas fa-sitemap"></i>
+            </div>
+            <h4>SAE - Réseau Multi-sites</h4>
+            <p>Architecture réseau d'entreprise complète avec VPN, segmentation VLAN et politique de sécurité avancée.</p>
+            <span class="document-date">Note: 16/20</span>
+            <a href="#" class="document-link">
+              <i class="fas fa-download"></i> Télécharger
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Expériences Professionnelles -->
+  <section id="experiences" class="experience-section">
+    <h2 class="section-title">Expériences Professionnelles</h2>
+
+    <div class="timeline">
+      
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h3>Technicien Infrastructure Réseau & Sécurité</h3>
+          <div class="date">Avril 2025 - Juillet 2025 (4 mois)</div>
+          <div class="company">📍 GMG Formation, Saint-Denis - Île-de-France</div>
+          <ul>
+            <li>Conception et déploiement d'une infrastructure réseau moderne, fiable et hautement sécurisée adaptée à un environnement professionnel mixte</li>
+            <li>Gestion de la cohabitation technique entre Windows Server 2025 et Ubuntu Server 22.04 avec optimisation des performances</li>
+            <li>Intégration d'outils avancés : MDT (déploiement automatisé), Zabbix (supervision temps réel), Asterisk (téléphonie IP VoIP)</li>
+            <li>Mise en place de solutions de sécurité multicouches : pare-feu, segmentation réseau, politique d'accès et monitoring proactif</li>
+            <li>Documentation technique complète et formation des équipes à l'utilisation des nouvelles infrastructures</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h3>Technicien Réseaux & Télécommunications</h3>
+          <div class="date">Mars 2024 - Mai 2024 (3 mois)</div>
+          <div class="company">📍 Factoria Télécom, Lisses - Île-de-France</div>
+          <ul>
+            <li>Configuration et déploiement de routeurs réseau professionnels pour clients entreprises</li>
+            <li>Mise à jour et maintenance des systèmes de visioconférence Yealink Meeting Bar</li>
+            <li>Gestion complète de tickets clients via Freshdesk avec la solution de téléphonie IP 3CX (installation, configuration, dépannage)</li>
+            <li>Installation et configuration de bornes DECT pour téléphonie sans fil d'entreprise</li>
+            <li>Ajout d'hôtes et monitoring d'infrastructures dans le logiciel de supervision Zabbix avec création d'alertes personnalisées</li>
+            <li>Support technique de niveau 2 et résolution d'incidents réseaux et télécoms</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h3>Agent Recenseur & Statisticien</h3>
+          <div class="date">Avril 2023 - Août 2023 (5 mois)</div>
+          <div class="company">📍 ANSD - Agence Nationale de la Statistique et de la Démographie, Sénégal</div>
+          <ul>
+            <li>Collecte de données démographiques sur le terrain dans le cadre du recensement national</li>
+            <li>Analyse et traitement de données statistiques avec rigueur et méthodologie</li>
+            <li>Études démographiques et rédaction de rapports techniques détaillés</li>
+            <li>Respect strict des procédures de collecte et de confidentialité des données</li>
+            <li>Travail en équipe avec coordination entre différents services</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact-section">
+    <h2 class="section-title">Me Contacter</h2>
+
+    <div class="contact-info">
+      <div class="contact-card">
+        <i class="fas fa-envelope"></i>
+        <h3>Email Professionnel</h3>
+        <p><a href="mailto:bmbacke52@gmail.com">bmbacke52@gmail.com</a></p>
+      </div>
+
+      <div class="contact-card">
+        <i class="fab fa-linkedin"></i>
+        <h3>Profil LinkedIn</h3>
+        <p><a href="https://www.linkedin.com/in/moussa-mbacke" target="_blank">linkedin.com/in/moussa-mbacke</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Serigne Moussa MBACKE - Tous droits réservés</p>
+    <p>Portfolio Professionnel - Cybersécurité & Administration des Infrastructures Sécurisées</p>
+  </footer>
+
+  <script>
+    function toggleSection(id) {
+      const content = document.getElementById(id + '-content');
+      const icon = document.getElementById(id + '-icon');
+      
+      content.classList.toggle('active');
+      icon.classList.toggle('active');
+    }
+
+    // Smooth scroll amélioré
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          const offset = 80; // Hauteur de la navbar
+          const targetPosition = target.offsetTop - offset;
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Animation au scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.parcours-item, .document-card, .timeline-item, .contact-card').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
